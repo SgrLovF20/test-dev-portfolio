@@ -1,7 +1,9 @@
 # test-dev-portfolio（测开入门项目）
 
-这是一个**网页自动化测试框架**示例，用 Playwright + pytest 搭建，专门给想转测开 / 补简历项目的同学练手。
-项目已经能直接跑：打开 SauceDemo 网站，自动测“登录成功 / 登录失败”两个场景，并生成可视化报告。
+这是一个**测开入门项目**，覆盖 **UI 自动化（Playwright + pytest）** 和 **接口自动化（requests + pytest）** 两条线，专门给想转测开 / 补简历项目的同学练手。
+
+- **UI 线**：打开 SauceDemo 网站，自动测“登录成功 / 登录失败”两个场景，生成可视化报告。
+- **接口线**：用自研 `ApiClient` 对免费 REST API 做“查询 / 列表 / 创建 / 参数化 / 性能基线”的自动化用例——**纯 Python，不用装浏览器，今天就能跑出绿色结果**。
 
 ---
 
@@ -50,6 +52,17 @@ pytest
 ```
 
 跑完会在 `reports/report.html` 生成一份好看的报告，浏览器打开就能看。
+
+### 只想最快看到绿色结果？先跑接口测试（不用装浏览器）
+
+接口模块是纯 Python + `requests`，**不需要下载浏览器**，装完依赖直接就能跑：
+
+```bash
+# 在已激活的 venv 里执行（见上方第 1、2 步）
+pytest tests/test_api.py -v
+```
+
+会看到 5 个接口用例全过（单资源查询 / 列表查询 / 创建 / 参数化 / 性能基线）。建议今天先把这个跑通，拿到第一个能讲的“成果”。
 
 ---
 
@@ -115,12 +128,15 @@ git push -u origin main
 
 ```
 test-dev-portfolio/
+├── api/               # 接口自动化：可复用的 HTTP 客户端
+│   └── client.py      #   ApiClient 类（封装 requests）
 ├── pages/             # 页面对象（POM）：每个页面对应一个类
 │   ├── base_page.py   #   所有页面的父类
 │   └── login_page.py  #   登录页的封装
 ├── tests/             # 测试用例
-│   ├── test_smoke.py  #   冒烟测试
-│   └── test_login.py  #   登录测试
+│   ├── test_smoke.py  #   冒烟测试（UI）
+│   ├── test_login.py  #   登录测试（UI）
+│   └── test_api.py    #   接口自动化用例（5 条）
 ├── .github/workflows/ # CI 自动跑测试的配置
 ├── conftest.py        # pytest 的“前置准备”（浏览器、页面）
 ├── pytest.ini         # pytest 的配置（标签、报告）

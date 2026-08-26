@@ -2,3 +2,4 @@
 playwright
 pytest
 pytest-html
+requests          # 接口自动化：HTTP 客户端
