@@ -1,0 +1,19 @@
+name: UI Tests
+
+# 什么时候自动跑测试：推送代码、或者有人提 PR 时
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4          # 拉取代码
+      - uses: actions/setup-python@v5      # 准备 Python 环境
+        with:
+          python-version: "3.11"
+      - run: pip install -r requirements.txt   # 装依赖
+      - run: playwright install --with-deps chromium   # 装浏览器
+      - run: pytest                           # 跑测试

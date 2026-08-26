@@ -1,0 +1,15 @@
+# AI 应用测试示例配置（使用 promptfoo 工具）
+# 安装：pip install promptfoo
+# 运行：promptfoo eval
+# 说明：这是给你展示“AI 测试”长什么样，不需要 API key 也能看懂结构
+# 真实使用时把 provider 换成你有的模型，tests 里写你的测试用例
+prompts:
+  - "把下面这句话翻译成英文：{{text}}"
+providers:
+  - "openai:gpt-4o-mini"
+tests:
+  - vars:
+      text: "人工智能正在改变世界"
+    assert:
+      - type: contains
+        value: "artificial intelligence"

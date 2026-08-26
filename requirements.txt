@@ -1,0 +1,4 @@
+# 自动化测试框架依赖
+playwright
+pytest
+pytest-html
